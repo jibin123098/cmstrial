@@ -152,6 +152,31 @@ public class OrderDAO {
         }
     }
 
+    public static List<String> getTodayOrders() {
+        List<String> orders = new ArrayList<>();
+        String sql = "SELECT id, user_id, total, order_status, payment_status, created_at FROM orders WHERE DATE(created_at) = CURDATE() ORDER BY id DESC";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int userId = rs.getInt("user_id");
+                double total = rs.getDouble("total");
+                String orderStatus = rs.getString("order_status");
+                String paymentStatus = rs.getString("payment_status");
+                Timestamp created = rs.getTimestamp("created_at");
+
+                String summary = String.format("Order #%d | User: %d | ₹%.2f | %s | %s | %s",
+                        id, userId, total, orderStatus, paymentStatus, created.toString());
+                orders.add(summary);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return orders;
+    }
+
+
 
     public static String getOrderSummaryById(int orderId) {
         System.out.println("OrderDAO.getOrderSummaryById called for id = " + orderId);

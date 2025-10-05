@@ -64,6 +64,27 @@ public class StaffFrame extends JFrame {
             }
         });
 
+        JButton showTodayOrdersBtn = new JButton("Today's Orders");
+        showTodayOrdersBtn.setBounds(180, 260, 150, 30);
+        add(showTodayOrdersBtn);
+
+        showTodayOrdersBtn.addActionListener(e -> {
+            List<String> todaysOrders = OrderDAO.getTodayOrders();
+            if (todaysOrders.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No orders placed today.");
+            } else {
+                JTextArea area = new JTextArea();
+                for (String order : todaysOrders) {
+                    area.append(order + "\n\n");
+                }
+                area.setEditable(false);
+                JScrollPane scrollPane = new JScrollPane(area);
+                scrollPane.setPreferredSize(new Dimension(500, 400));
+                JOptionPane.showMessageDialog(this, scrollPane, "Today's Orders", JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+
+
 
         setLayout(null);
         Dimension screenSize=Toolkit.getDefaultToolkit().getScreenSize();
