@@ -108,7 +108,7 @@ public class CustomerFrame extends JFrame {
 
             List<OrderItem> items = new ArrayList<>();
             items.add(new OrderItem(sel.getId(), sel.getName(), qty, sel.getPrice()));
-            System.out.println("Added item: " + sel.getName());
+
 
             // 1. Check if this is the first item in the order session
             if (currentOrderId == null) {

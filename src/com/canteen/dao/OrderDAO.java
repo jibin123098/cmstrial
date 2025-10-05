@@ -112,13 +112,13 @@ public class OrderDAO {
     public static List<Integer> getPendingOrderIds() {
         List<Integer> ids = new ArrayList<>();
         String sql = "SELECT id FROM orders WHERE order_status='PENDING' ORDER BY id DESC";
-        System.out.println("OrderDAO.getPendingOrderIds: executing SQL: " + sql);
+
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 int id = rs.getInt("id");
-                System.out.println("OrderDAO: found pending id = " + id);
+
                 ids.add(id);
             }
         } catch (Exception e) {
@@ -179,7 +179,7 @@ public class OrderDAO {
 
 
     public static String getOrderSummaryById(int orderId) {
-        System.out.println("OrderDAO.getOrderSummaryById called for id = " + orderId);
+
 
         StringBuilder summary = new StringBuilder();
         try (Connection c = DBConnection.getConnection()) {
@@ -196,7 +196,7 @@ public class OrderDAO {
                             .append(" | Order: ").append(ostat)
                             .append(" | Payment: ").append(pstat)
                             .append("\n Items:\n");
-                    System.out.println(" → total = " + total + ", order_status = " + ostat + ", payment_status = " + pstat);
+
 
                 } else {
                     return "Order #" + orderId + " | Not found";

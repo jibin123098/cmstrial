@@ -12,34 +12,75 @@ public class AdminFrame extends JFrame {
         this.user = u;
 
         setTitle("Admin Dashboard - " + u.getName());
-        setLayout(null);
+        setSize(600, 400);  // You can choose a size you like
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
+        // Use a nicer layout instead of null
+        JPanel mainPanel = new JPanel(new GridBagLayout());
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Title or welcome label
+        JLabel welcomeLabel = new JLabel("Welcome, " + u.getName(), SwingConstants.CENTER);
+        welcomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        mainPanel.add(welcomeLabel, gbc);
+
+        gbc.gridwidth = 1;
+
+        // Button definitions
         JButton reportBtn = new JButton("View Reports");
         JButton stockBtn = new JButton("Manage Stock");
-        JButton menuBtn = new JButton("Add/Update Menu");
-        JButton backBtn = new JButton("Back");
+        JButton menuBtn = new JButton("Add / Update Menu");
+        JButton addStaffBtn = new JButton("Add Staff Member");  // NEW
+        JButton backBtn = new JButton("Logout / Back");
 
-        reportBtn.setBounds(50, 50, 200, 40);
-        stockBtn.setBounds(50, 110, 200, 40);
-        menuBtn.setBounds(50, 170, 200, 40);
-        backBtn.setBounds(50, 230, 200, 40);
+        // Place buttons
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        mainPanel.add(reportBtn, gbc);
+        gbc.gridx = 1;
+        mainPanel.add(stockBtn, gbc);
 
-        add(reportBtn);
-        add(stockBtn);
-        add(menuBtn);
-        add(backBtn);
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        mainPanel.add(menuBtn, gbc);
+        gbc.gridx = 1;
+        mainPanel.add(addStaffBtn, gbc);
 
-        reportBtn.addActionListener(e -> new ReportFrame().setVisible(true));
-        stockBtn.addActionListener(e -> new StockManagerFrame().setVisible(true));
-        menuBtn.addActionListener(e -> new MenuManagerFrame().setVisible(true));
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.gridwidth = 2;
+        mainPanel.add(backBtn, gbc);
+
+        add(mainPanel);
+
+        // Action listeners
+        reportBtn.addActionListener(e -> {
+            new ReportFrame().setVisible(true);
+        });
+
+        stockBtn.addActionListener(e -> {
+            new StockManagerFrame().setVisible(true);
+        });
+
+        menuBtn.addActionListener(e -> {
+            new MenuManagerFrame().setVisible(true);
+        });
+
+        addStaffBtn.addActionListener(e -> {
+            // Open your staff-adding UI here
+            new AddStaffFrame().setVisible(true);
+        });
+
         backBtn.addActionListener(e -> {
             dispose();
             new UserSelectionFrame().setVisible(true);
         });
-
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(screenSize.width, screenSize.height);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
     }
 }

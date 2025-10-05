@@ -96,10 +96,10 @@ public class StaffFrame extends JFrame {
     private void refreshList() {
         listModel.clear();
         List<Integer> ids = OrderDAO.getPendingOrderIds();
-        System.out.println("StaffFrame.refreshList(): pending IDs = " + ids);
+
         for (int id : ids) {
             String summary = OrderDAO.getOrderSummaryById(id);
-            System.out.println("StaffFrame: summary for id " + id + " = " + summary);
+
             listModel.addElement(summary);
         }
     }

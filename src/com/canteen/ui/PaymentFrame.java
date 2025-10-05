@@ -56,7 +56,7 @@ public class PaymentFrame extends JFrame {
                 } else {
                     // ✅ Update stock now
                     for (OrderItem item : unpaidOrderItems) {
-                            System.out.println("📦 Bill item: " + item.getMenuItemName() + " x" + item.getQuantity()+" "+item.getPrice());
+
 
                         MenuItem original = MenuItemDAO.findById(item.getMenuItemId());
                         if (original != null) {

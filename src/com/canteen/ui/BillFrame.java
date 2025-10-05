@@ -13,10 +13,8 @@ import java.util.List;
 public class BillFrame extends JFrame {
 
     public BillFrame(User user, List<OrderItem> orderItems, double totalAmount, double paidAmount,CustomerFrame customerFrame) {
-        System.out.println("=== BILL FRAME DATA ===");
-        for (OrderItem item : orderItems) {
-            System.out.println(item.getMenuItemName() + " x" + item.getQuantity() + " - ₹" + item.getPrice());
-        }
+
+
 
 
         setTitle("Bill Receipt - " + user.getName());
@@ -39,7 +37,7 @@ public class BillFrame extends JFrame {
         bill.append("--------------------------------------------------\n");
 
         for (OrderItem item : orderItems) {
-            System.out.println("📦 Bill item: " + item.getMenuItemName() + " x" + item.getQuantity()+" "+item.getPrice());
+
             bill.append(String.format("%-20s %-10d ₹%-10.2f\n",
                     item.getMenuItemName(), item.getQuantity(), item.getPrice()));
         }

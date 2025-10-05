@@ -5,6 +5,7 @@ public abstract class User {
     protected String name;
     protected String username;
     protected String role;
+    protected String password;
 
     public User(int id, String name, String username, String role) {
         this.id = id;
@@ -12,6 +13,19 @@ public abstract class User {
         this.username = username;
         this.role = role;
     }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
 
     public int getId() { return id; }
     public String getName() { return name; }
