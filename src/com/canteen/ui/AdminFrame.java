@@ -12,8 +12,12 @@ public class AdminFrame extends JFrame {
         this.user = u;
 
         setTitle("Admin Dashboard - " + u.getName());
-        setSize(600, 400);  // You can choose a size you like
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        // Set the frame size to full screen size (window size)
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(screenSize.width, screenSize.height);
+
         setLocationRelativeTo(null);
 
         // Use a nicer layout instead of null
@@ -58,7 +62,15 @@ public class AdminFrame extends JFrame {
         gbc.gridwidth = 2;
         mainPanel.add(backBtn, gbc);
 
-        add(mainPanel);
+        // Wrap mainPanel in a container panel to center it
+        JPanel container = new JPanel(new GridBagLayout());
+        GridBagConstraints containerGbc = new GridBagConstraints();
+        containerGbc.gridx = 0;
+        containerGbc.gridy = 0;
+        container.add(mainPanel, containerGbc);
+
+        // Set container as content pane
+        setContentPane(container);
 
         // Action listeners
         reportBtn.addActionListener(e -> {

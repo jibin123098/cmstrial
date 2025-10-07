@@ -13,21 +13,35 @@ public class LoginFrame extends JFrame {
     JPasswordField passField = new JPasswordField(15);
     JButton loginBtn = new JButton("Login");
 
-    private String expectedRole; // NEW
+    private String expectedRole;
 
     public LoginFrame(String role) {
-        this.expectedRole = role; // STORE ROLE
+        this.expectedRole = role;
 
         setTitle("Login - " + role);
+
+        // Set full screen size first
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(screenSize.width, screenSize.height);
+        setLocationRelativeTo(null); // Center the frame
         setLayout(null);
+
+        // Centering calculations
+        int formWidth = 320;
+        int formHeight = 180;
+        int centerX = (getWidth() - formWidth) / 2;
+        int centerY = (getHeight() - formHeight) / 2;
 
         JLabel l1 = new JLabel("Username:");
         JLabel l2 = new JLabel("Password:");
-        l1.setBounds(30, 30, 80, 25);
-        l2.setBounds(30, 70, 80, 25);
-        userField.setBounds(120, 30, 150, 25);
-        passField.setBounds(120, 70, 150, 25);
-        loginBtn.setBounds(120, 110, 100, 30);
+
+        l1.setBounds(centerX, centerY, 80, 25);
+        userField.setBounds(centerX + 90, centerY, 150, 25);
+
+        l2.setBounds(centerX, centerY + 40, 80, 25);
+        passField.setBounds(centerX + 90, centerY + 40, 150, 25);
+
+        loginBtn.setBounds(centerX + 90, centerY + 80, 100, 30);
 
         add(l1);
         add(l2);
@@ -35,16 +49,15 @@ public class LoginFrame extends JFrame {
         add(passField);
         add(loginBtn);
 
-        // 🔁 Back button
+        // Back button
         JButton backBtn = new JButton("Back");
-        backBtn.setBounds(120, 150, 70, 25);
+        backBtn.setBounds(centerX + 90, centerY + 120, 70, 25);
         add(backBtn);
 
         backBtn.addActionListener(e -> {
             dispose();
             new UserSelectionFrame().setVisible(true);
         });
-
 
         loginBtn.addActionListener((ActionEvent e) -> {
             String uname = userField.getText().trim();
@@ -78,9 +91,6 @@ public class LoginFrame extends JFrame {
             }
         });
 
-        Dimension screenSize=Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(screenSize.width,screenSize.height);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
     }
 }
